@@ -22,22 +22,22 @@
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
-    "firebase": "12.17.1",
-    "markdown-to-jsx": "9.9.0",
-    "next": "16.3.0",
+    "firebase": "12.18.0",
+    "markdown-to-jsx": "9.10.2",
+    "next": "16.3.3",
     "pack": "0.0.0",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
     "react-image-file-resizer": "0.4.8",
     "react-native-web": "0.21.2",
-    "styled-components": "^6.4.4"
+    "styled-components": "^6.5.3"
   },
   "devDependencies": {
-    "wrangler": "^4.122.0"
+    "wrangler": "^4.127.1"
   },
   "resolutions": {
     "next/postcss": "8.5.23",
-    "sharp": "0.35.3",
+    "sharp": "0.35.4",
     "nanoid": "3.3.17",
     "protobufjs": "7.6.5"
   },
