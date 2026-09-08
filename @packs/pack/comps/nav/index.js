@@ -93,10 +93,6 @@ const Nav = Actheme.create({
 
     const isWide = hasHydrated && width > 768
 
-    // Mirrors the search field's own render condition below: while it sits at
-    // the top of the page it covers the icon row behind it.
-    const searchCoversIcons = !changeNav &&
-      (active || !!resolvedSearch || (!user && path === homePath))
     const actionIconSize = 's7.5'
     const actionLinkStyle = {
       width: '100%',
@@ -168,7 +164,6 @@ const Nav = Actheme.create({
           }
           {(active || resolvedSearch || (!user && !changeNav && path === homePath)) &&
             <Nav.Wrap 
-              row={searchCoversIcons}
               important={!changeNav || !isWide}
               medium={changeNav && isWide}
             >
@@ -202,16 +197,6 @@ const Nav = Actheme.create({
                   onChange={(e) => handleSearch(e.target.value)}
                   value={resolvedSearch} />
               </Nav.Wrap>
-              {searchCoversIcons &&
-                <Nav.Wrap action>
-                  <Elems.Button
-                    icon={isDark ? 'sun' : 'moon'}
-                    iconSize={actionIconSize}
-                    iconColor="black"
-                    accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                    onPress={() => setThemeMode(isDark ? 'light' : 'dark')} />
-                </Nav.Wrap>
-              }
             </Nav.Wrap>
           }
           <Nav.Wrap 
@@ -261,7 +246,7 @@ const Nav = Actheme.create({
                   onPress={() => setActive(true)} />
               </Nav.Wrap>
             }
-            {!searchCoversIcons &&
+            {user &&
               <Nav.Wrap action>
                 <Elems.Button
                   icon={isDark ? 'sun' : 'moon'}
