@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Comps, Elems, Actheme } from 'pack'
+import { useTheme } from 'styled-components'
 import Actstore from 'pack/store/actstore'
 import Markdown from 'markdown-to-jsx';
 import { buildAboutRoute, getAboutCloseRoute, normalizePath } from './route-state'
@@ -20,126 +21,132 @@ const DEFAULT_ABOUT_DESC = [
   '[Next.js](https://nextjs.org/) [React](https://reactjs.org/) [React Native](https://reactnative.dev/) [Firebase](https://firebase.google.com/)'
 ].join('\n')
 
-const createAboutMarkdownOptions = ({ centered = false, compactLinks = false } = {}) => ({
-  forceBlock: true,
-  overrides: {
-    h1: {
-      props: {
-        style: {
-          margin: '0 0 16px',
-          color: 'rgb(34, 34, 34)',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          fontSize: '24px',
-          fontWeight: 600,
-          lineHeight: 1.3,
-          textAlign: centered ? 'center' : 'left'
+const createAboutMarkdownOptions = ({ centered = false, compactLinks = false, theme } = {}) => {
+  // Falls back to the light values when rendered outside a ThemeProvider.
+  const ink = theme?.color?.black || 'rgb(34, 34, 34)'
+  const inkSoft = theme?.color?.black400 || 'rgba(34, 34, 34, 0.8)'
+  const rule = theme?.color?.black100 || 'rgba(34, 34, 34, 0.2)'
+
+  return {
+    forceBlock: true,
+    overrides: {
+      h1: {
+        props: {
+          style: {
+            margin: '0 0 16px',
+            color: ink,
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+            fontSize: '24px',
+            fontWeight: 600,
+            lineHeight: 1.3,
+            textAlign: centered ? 'center' : 'left'
+          }
         }
-      }
-    },
-    h2: {
-      props: {
-        style: {
-          margin: '0 0 16px',
-          color: 'rgb(34, 34, 34)',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          fontSize: '22px',
-          fontWeight: 600,
-          lineHeight: 1.35,
-          textAlign: centered ? 'center' : 'left'
+      },
+      h2: {
+        props: {
+          style: {
+            margin: '0 0 16px',
+            color: ink,
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+            fontSize: '22px',
+            fontWeight: 600,
+            lineHeight: 1.35,
+            textAlign: centered ? 'center' : 'left'
+          }
         }
-      }
-    },
-    h3: {
-      props: {
-        style: {
-          margin: centered ? '0 0 12px' : '0 0 16px',
-          color: 'rgb(34, 34, 34)',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          fontSize: centered ? '17px' : '20px',
-          fontWeight: 600,
-          lineHeight: 1.4,
-          letterSpacing: centered ? '0.01em' : '0',
-          textAlign: centered ? 'center' : 'left'
+      },
+      h3: {
+        props: {
+          style: {
+            margin: centered ? '0 0 12px' : '0 0 16px',
+            color: ink,
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+            fontSize: centered ? '17px' : '20px',
+            fontWeight: 600,
+            lineHeight: 1.4,
+            letterSpacing: centered ? '0.01em' : '0',
+            textAlign: centered ? 'center' : 'left'
+          }
         }
-      }
-    },
-    p: {
-      props: {
-        style: {
-          margin: centered ? '0 auto 14px' : '0 0 16px',
-          color: 'rgba(34, 34, 34, 0.9)',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          fontSize: '16px',
-          fontWeight: 400,
-          lineHeight: 1.7,
-          maxWidth: centered ? '430px' : 'none',
-          textAlign: centered ? 'center' : 'left'
+      },
+      p: {
+        props: {
+          style: {
+            margin: centered ? '0 auto 14px' : '0 0 16px',
+            color: inkSoft,
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+            fontSize: '16px',
+            fontWeight: 400,
+            lineHeight: 1.7,
+            maxWidth: centered ? '430px' : 'none',
+            textAlign: centered ? 'center' : 'left'
+          }
         }
-      }
-    },
-    hr: {
-      props: {
-        style: {
-          border: 0,
-          borderTop: '1px solid rgba(34, 34, 34, 0.25)',
-          margin: centered ? '22px auto 18px' : '22px 0 18px',
-          maxWidth: centered ? '430px' : 'none',
-          width: '100%'
+      },
+      hr: {
+        props: {
+          style: {
+            border: 0,
+            borderTop: `1px solid ${rule}`,
+            margin: centered ? '22px auto 18px' : '22px 0 18px',
+            maxWidth: centered ? '430px' : 'none',
+            width: '100%'
+          }
         }
-      }
-    },
-    ul: {
-      props: {
-        style: {
-          margin: '0 0 16px',
-          paddingLeft: centered ? '0' : '20px',
-          listStylePosition: centered ? 'inside' : 'outside',
-          textAlign: centered ? 'center' : 'left'
+      },
+      ul: {
+        props: {
+          style: {
+            margin: '0 0 16px',
+            paddingLeft: centered ? '0' : '20px',
+            listStylePosition: centered ? 'inside' : 'outside',
+            textAlign: centered ? 'center' : 'left'
+          }
         }
-      }
-    },
-    li: {
-      props: {
-        style: {
-          marginBottom: '8px',
-          color: 'rgba(34, 34, 34, 0.9)',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          fontSize: '16px',
-          lineHeight: 1.7,
-          textAlign: centered ? 'center' : 'left'
+      },
+      li: {
+        props: {
+          style: {
+            marginBottom: '8px',
+            color: inkSoft,
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+            fontSize: '16px',
+            lineHeight: 1.7,
+            textAlign: centered ? 'center' : 'left'
+          }
         }
-      }
-    },
-    strong: {
-      props: {
-        style: {
-          fontWeight: 600,
-          color: 'rgb(34, 34, 34)',
-          fontSize: centered ? '17px' : 'inherit'
+      },
+      strong: {
+        props: {
+          style: {
+            fontWeight: 600,
+            color: ink,
+            fontSize: centered ? '17px' : 'inherit'
+          }
         }
-      }
-    },
-    a: {
-      props: {
-        style: {
-          color: 'rgb(52, 113, 235)',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          fontSize: '16px',
-          fontWeight: 500,
-          lineHeight: 1.7,
-          textDecoration: 'none',
-          display: compactLinks ? 'inline-block' : 'inline',
-          margin: compactLinks ? '0 8px 6px' : '0'
+      },
+      a: {
+        props: {
+          style: {
+            color: 'rgb(52, 113, 235)',
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+            fontSize: '16px',
+            fontWeight: 500,
+            lineHeight: 1.7,
+            textDecoration: 'none',
+            display: compactLinks ? 'inline-block' : 'inline',
+            margin: compactLinks ? '0 8px 6px' : '0'
+          }
         }
       }
     }
   }
-})
-
-const MAIN_ABOUT_MARKDOWN_OPTIONS = createAboutMarkdownOptions({ centered: true, compactLinks: true })
-const PROFILE_ABOUT_MARKDOWN_OPTIONS = createAboutMarkdownOptions()
+}
 
 export default function AboutScreen(props) {
+
+  const theme = useTheme()
 
   const {
     user: propUser,
@@ -168,7 +175,14 @@ export default function AboutScreen(props) {
   const aboutProfilePath = resolvedProfileId ? buildAboutRoute(resolvedProfileId) : null
   const isProfileAboutPage = path === aboutProfilePath
   const closeHref = getAboutCloseRoute(isProfileAboutPage ? resolvedProfileId : null)
-  const markdownOptions = isProfileAboutPage ? PROFILE_ABOUT_MARKDOWN_OPTIONS : MAIN_ABOUT_MARKDOWN_OPTIONS
+  const markdownOptions = React.useMemo(
+    () => createAboutMarkdownOptions({
+      centered: !isProfileAboutPage,
+      compactLinks: !isProfileAboutPage,
+      theme
+    }),
+    [isProfileAboutPage, theme]
+  )
   const placeholderTitle =
     (profile?.id || (path === aboutProfilePath && resolvedProfileId))
       ? `Welcome @${profile?.username || resolvedProfileId}`
