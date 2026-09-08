@@ -168,6 +168,7 @@ const Nav = Actheme.create({
           }
           {(active || resolvedSearch || (!user && !changeNav && path === homePath)) &&
             <Nav.Wrap 
+              row={searchCoversIcons}
               important={!changeNav || !isWide}
               medium={changeNav && isWide}
             >
@@ -201,6 +202,16 @@ const Nav = Actheme.create({
                   onChange={(e) => handleSearch(e.target.value)}
                   value={resolvedSearch} />
               </Nav.Wrap>
+              {searchCoversIcons &&
+                <Nav.Wrap action>
+                  <Elems.Button
+                    icon={isDark ? 'sun' : 'moon'}
+                    iconSize={actionIconSize}
+                    iconColor="black"
+                    accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                    onPress={() => setThemeMode(isDark ? 'light' : 'dark')} />
+                </Nav.Wrap>
+              }
             </Nav.Wrap>
           }
           <Nav.Wrap 
@@ -387,14 +398,6 @@ const Nav = Actheme.create({
                 }
                 onClick={handleAboutOpen}
                 text="About" />
-              {searchCoversIcons &&
-                <Elems.Button
-                  icon={isDark ? 'sun' : 'moon'}
-                  iconSize={actionIconSize}
-                  iconColor="black"
-                  accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                  onPress={() => setThemeMode(isDark ? 'light' : 'dark')} />
-              }
             </Nav.Wrap>
           }
           {!changeNav && 
