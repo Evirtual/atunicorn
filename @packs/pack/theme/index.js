@@ -21,7 +21,7 @@ const BASE_ALPHAS = {
 
 const BASE_SCALE = 4
 
-const LIGHT_COLORS = {
+export const LIGHT_COLORS = {
   white: 'rgba(255, 255, 255, 1)',
   black: 'rgba(34, 34, 34, 1)',
   grey: 'rgba(242, 242, 242, 1)',

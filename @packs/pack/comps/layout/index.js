@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Actheme } from '../../theme'
+import { Actheme, LIGHT_COLORS } from '../../theme'
 import Elems from '../../elems'
 import Actstore from 'pack/store/actstore'
 
@@ -61,12 +61,14 @@ export default Info.Comp
 
 const Loader = Actheme.create({
 
-  Wrap: ['View', 'ai,jc:c ps:fixed l,r,t,b:0 z:999 bg:white p:s5'],
+  Wrap: ['View', 'ai,jc:c ps:fixed l,r,t,b:0 z:999 p:s5'],
   Image: ['Image', 'w,h:s50'],
 
   Comp: () => {
     return (
-      <Loader.Wrap>
+      // The loading GIF has a white background baked into the asset, so the
+      // overlay stays light in both modes rather than framing it in a box.
+      <Loader.Wrap style={{ backgroundColor: LIGHT_COLORS.white }}>
         <Loader.Image source={'/static/unilogo.gif'} />
       </Loader.Wrap>
     )
