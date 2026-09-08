@@ -38,7 +38,7 @@
   "resolutions": {
     "next/postcss": "8.5.23",
     "sharp": "0.35.4",
-    "nanoid": "3.3.17",
+    "nanoid": "3.3.18",
     "protobufjs": "7.6.5"
   },
   "author": "",
