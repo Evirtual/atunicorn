@@ -1,5 +1,6 @@
 import React from 'react'
 import * as Icons from '@phosphor-icons/react'
+import { useTheme } from 'styled-components'
 import { Actheme } from '../../theme'
 
 const ICON_ALIASES = {
@@ -35,6 +36,9 @@ const toComponentName = value => {
 const FallbackIcon = Icons.Question || Icons.Circle || Icons.Smiley
 
 const Icon = props => {
+  // Undefined outside a ThemeProvider, where Actheme.style falls back to light.
+  const theme = useTheme()
+
   const {
     alt,
     brands,
@@ -57,10 +61,10 @@ const Icon = props => {
 
   const tokens = [
     iconSize && `fs:${iconSize}`,
-    iconColor && `c:${iconColor}`
+    `c:${iconColor || 'black'}`
   ].filter(Boolean).join(' ')
 
-  const themedStyle = tokens ? Actheme.style(tokens) : {}
+  const themedStyle = tokens ? Actheme.style(tokens, theme) : {}
   const { color, fontSize, ...styleRest } = themedStyle || {}
 
   const resolvedWeight = weight

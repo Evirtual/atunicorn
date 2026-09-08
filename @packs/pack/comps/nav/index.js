@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useWindowDimensions } from 'react-native'
+import { useTheme } from 'styled-components'
 import { Actheme, useThemeConfig } from '../../theme'
 import Elems from '../../elems'
 import Placeholder from '../placeholder'
@@ -66,6 +67,7 @@ const Nav = Actheme.create({
     const isProfilePath = !!profilePath && path === profilePath
     const isProfileAboutPath = !!profileAboutPath && path === profileAboutPath
 
+    const theme = useTheme()
     const { mode: themeMode, setMode: setThemeMode } = useThemeConfig()
     const isDark = themeMode === 'dark'
 
@@ -90,6 +92,11 @@ const Nav = Actheme.create({
     }, [controlledSearch])
 
     const isWide = hasHydrated && width > 768
+
+    // Mirrors the search field's own render condition below: while it sits at
+    // the top of the page it covers the icon row behind it.
+    const searchCoversIcons = !changeNav &&
+      (active || !!resolvedSearch || (!user && path === homePath))
     const actionIconSize = 's7.5'
     const actionLinkStyle = {
       width: '100%',
@@ -185,7 +192,7 @@ const Nav = Actheme.create({
                 </Nav.Wrap>
                 <Elems.Input
                   nativeID="search"
-                  style={Actheme.style(`ph:s10 ${changeNav && 'bg:grey'}`)}
+                  style={Actheme.style(`ph:s10 ${changeNav && 'bg:grey'}`, theme)}
                   placeholder={
                     (profile?.id || resolvedProfileId)
                       ? `Search @${profile?.username || profile?.id || resolvedProfileId}`
@@ -243,7 +250,7 @@ const Nav = Actheme.create({
                   onPress={() => setActive(true)} />
               </Nav.Wrap>
             }
-            {changeNav &&
+            {!searchCoversIcons &&
               <Nav.Wrap action>
                 <Elems.Button
                   icon={isDark ? 'sun' : 'moon'}
@@ -380,10 +387,14 @@ const Nav = Actheme.create({
                 }
                 onClick={handleAboutOpen}
                 text="About" />
-              <Elems.Button
-                text={isDark ? 'Light' : 'Dark'}
-                accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                onPress={() => setThemeMode(isDark ? 'light' : 'dark')} />
+              {searchCoversIcons &&
+                <Elems.Button
+                  icon={isDark ? 'sun' : 'moon'}
+                  iconSize={actionIconSize}
+                  iconColor="black"
+                  accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                  onPress={() => setThemeMode(isDark ? 'light' : 'dark')} />
+              }
             </Nav.Wrap>
           }
           {!changeNav && 
@@ -399,7 +410,7 @@ const Nav = Actheme.create({
                           iconSize="s6"
                           accessibilityLabel="Cancel username editing"
                           onPress={() => setEditUsername(false)}
-                          style={Actheme.style('bg:white')}/>
+                          style={Actheme.style('bg:white', theme)}/>
                       </Nav.Wrap>
                       <Elems.Input
                         defaultValue={profile?.username || ''}
@@ -414,7 +425,7 @@ const Nav = Actheme.create({
                             iconColor="mediumseagreen"
                             iconSize="s6"
                             accessibilityLabel="Save username"
-                            style={Actheme.style('bg:white')}
+                            style={Actheme.style('bg:white', theme)}
                             onPress={() => act('APP_USER', { username }).then(username => !!username && setEditUsername(false))} />
                         </Nav.Wrap>
                       }
