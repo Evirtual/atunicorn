@@ -61,13 +61,13 @@ export default Info.Comp
 
 const Loader = Actheme.create({
 
-  Wrap: 'View',
-  Image: 'Image',
+  Wrap: ['View', 'ai,jc:c ps:fixed l,r,t,b:0 z:999 bg:white p:s5'],
+  Image: ['Image', 'w,h:s50'],
 
   Comp: () => {
     return (
-      <Loader.Wrap style={Actheme.style('ai,jc:c ps:fixed l,r,t,b:0 z:999 bg:white p:s5')}>
-        <Loader.Image style={Actheme.style('w,h:s50')} source={'/static/unilogo.gif'} />
+      <Loader.Wrap>
+        <Loader.Image source={'/static/unilogo.gif'} />
       </Loader.Wrap>
     )
   }

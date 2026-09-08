@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useWindowDimensions } from 'react-native'
-import { Actheme } from '../../theme'
+import { Actheme, useThemeConfig } from '../../theme'
 import Elems from '../../elems'
 import Placeholder from '../placeholder'
 import Actstore from 'pack/store/actstore'
@@ -65,6 +65,9 @@ const Nav = Actheme.create({
     const profileAboutPath = resolvedProfileId ? buildAboutRoute(resolvedProfileId) : null
     const isProfilePath = !!profilePath && path === profilePath
     const isProfileAboutPath = !!profileAboutPath && path === profileAboutPath
+
+    const { mode: themeMode, setMode: setThemeMode } = useThemeConfig()
+    const isDark = themeMode === 'dark'
 
     const { width } = useWindowDimensions()
     const [hasHydrated, setHasHydrated] = useState(false)
@@ -240,6 +243,16 @@ const Nav = Actheme.create({
                   onPress={() => setActive(true)} />
               </Nav.Wrap>
             }
+            {changeNav &&
+              <Nav.Wrap action>
+                <Elems.Button
+                  icon={isDark ? 'sun' : 'moon'}
+                  iconSize={actionIconSize}
+                  iconColor="black"
+                  accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                  onPress={() => setThemeMode(isDark ? 'light' : 'dark')} />
+              </Nav.Wrap>
+            }
             {changeNav && !user && path === homePath
               ? <Nav.Wrap action>
                   <Elems.Button
@@ -367,6 +380,10 @@ const Nav = Actheme.create({
                 }
                 onClick={handleAboutOpen}
                 text="About" />
+              <Elems.Button
+                text={isDark ? 'Light' : 'Dark'}
+                accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                onPress={() => setThemeMode(isDark ? 'light' : 'dark')} />
             </Nav.Wrap>
           }
           {!changeNav && 

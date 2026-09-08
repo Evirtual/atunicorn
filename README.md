@@ -17,6 +17,7 @@ Live at **[atunicorn.io](https://atunicorn.io)**.
   to 1280x1280 JPEG before they leave the device; GIFs are passed through
   untouched. Limits are 7MB for an image, 2MB for a GIF.
 - **NSFW posts are covered** until the reader taps to reveal them.
+- **Light or dark**, chosen from the nav and remembered per browser.
 - **A profile per user** at `/profile/<id>`, with a username, an avatar and a
   Markdown about page.
 - **Email and password accounts.** The address must be verified before the
@@ -49,8 +50,9 @@ The UI is React Native components rendered on the web through `react-native-web`
 styled by **Actheme** - a shorthand DSL over `styled-components` where
 `'f:1 p:s3 bg:grey br:s5'` means flex 1, padding at scale step 3, grey
 background, radius at step 5. Colours carry alpha variants by suffix
-(`black300` is black at 0.6), and the palette has light and dark sets. All of it
-lives in the `pack` workspace under `@packs/`, so the same components could be
+(`black300` is black at 0.6), and the palette has a light and a dark set, so
+`bg:white` is the page surface in either mode rather than a literal white. All
+of it lives in the `pack` workspace under `@packs/`, so the same components could be
 mounted by a native app; `pages/` holds nothing but re-exports.
 
 ## Running it

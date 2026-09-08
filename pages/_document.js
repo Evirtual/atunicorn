@@ -2,6 +2,7 @@ import Document, { Head, Main, NextScript, Html } from 'next/document'
 import React from 'react'
 import { AppRegistry } from 'react-native-web'
 import { ServerStyleSheet } from 'styled-components'
+import { PAGE_BACKGROUNDS, STORAGE_KEY_MODE } from 'pack/theme'
 
 const nextStyle = `
   #__next { display: flex; flex-direction: column; height:100vh; }
@@ -17,6 +18,18 @@ const nextStyle = `
     outline-offset: 2px;
   }
 `
+
+// Runs before React mounts, so a stored dark theme does not flash light
+// while the page waits for the provider to read localStorage.
+const themeScript = `(function () {
+  try {
+    var mode = window.localStorage.getItem(${JSON.stringify(STORAGE_KEY_MODE)})
+    var backgrounds = ${JSON.stringify(PAGE_BACKGROUNDS)}
+    var background = backgrounds[mode] || backgrounds.light
+    document.documentElement.style.backgroundColor = background
+    document.body.style.backgroundColor = background
+  } catch (e) {}
+})()`
 
 export default class MyDocument extends Document {
   static async getInitialProps(ctx) {
@@ -63,6 +76,7 @@ export default class MyDocument extends Document {
       <Html lang="en" suppressHydrationWarning style={{backgroundColor: "grey", height: "100vh"}}>
         <Head />
         <body suppressHydrationWarning style={{backgroundColor: "grey", height: "100vh"}}>
+          <script dangerouslySetInnerHTML={{ __html: themeScript }} />
           <Main />
           <NextScript />
         </body>
