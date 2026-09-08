@@ -180,6 +180,6 @@ const Post = Actheme.create({
   }],
   Text: ['Text', 'fs:s4 p:s4 c:black400',],
   Profile: ['View', 'w:100% fd:row ai:c p:s2'],
-  Name: ['Text', 'fs:s4 fb:500 ml:s2'],
+  Name: ['Text', 'fs:s4 fb:500 ml:s2 c:black'],
   Options: ['View', 'fd:row ps:ab t,r:s2 ai,jc:c z:3'],
 })
