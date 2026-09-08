@@ -131,6 +131,5 @@ Cloudinary Worker's own secrets are set through wrangler, not here.
 rules to the `unicorn-ee877` project. The Worker deploys separately with
 `yarn storage:worker:deploy`.
 
-The tag-triggered workflow in `.github/workflows/web-release.yml` is stale - it
-builds from a `web/` directory that no longer exists, on Node 12. It has not
-been removed, but it will not produce a working deploy.
+There is no CI deploy: releases are pushed by hand from a machine that is
+logged in to Firebase.
