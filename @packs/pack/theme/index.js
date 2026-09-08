@@ -3,7 +3,7 @@ import * as RN from 'react-native'
 import styled, { ThemeProvider as StyledThemeProvider } from 'styled-components'
 import Multies from './multies'
 
-const STORAGE_KEY_MODE = 'atunicorn.theme.mode'
+export const STORAGE_KEY_MODE = 'atunicorn.theme.mode'
 const STORAGE_KEY_COLORS = 'atunicorn.theme.colors'
 
 const BASE_ALPHAS = {
@@ -39,6 +39,13 @@ const DARK_COLORS = {
   red: 'rgba(255, 99, 71, 1)',
   green: 'rgba(60, 179, 113, 1)',
   blue: 'rgba(70, 130, 180, 1)'
+}
+
+// The page background per mode, read by the pre-paint script in _document
+// so a stored dark theme does not flash light before React mounts.
+export const PAGE_BACKGROUNDS = {
+  light: LIGHT_COLORS.grey,
+  dark: DARK_COLORS.grey
 }
 
 const safeJsonParse = (value, fallback) => {
@@ -436,6 +443,15 @@ export const ThemeProvider = ({ children }) => {
   React.useEffect(() => {
     if (!isBrowser) return
     window.localStorage.setItem(STORAGE_KEY_MODE, mode)
+  }, [mode])
+
+  // Keep the document ground in step with the mode, so the colour the
+  // pre-paint script set on load does not go stale when the mode changes.
+  React.useEffect(() => {
+    if (!isBrowser) return
+    const background = PAGE_BACKGROUNDS[mode] || PAGE_BACKGROUNDS.light
+    document.documentElement.style.backgroundColor = background
+    document.body.style.backgroundColor = background
   }, [mode])
 
   React.useEffect(() => {
