@@ -17,7 +17,8 @@ Live at **[atunicorn.io](https://atunicorn.io)**.
   to 1280x1280 JPEG before they leave the device; GIFs are passed through
   untouched. Limits are 7MB for an image, 2MB for a GIF.
 - **NSFW posts are covered** until the reader taps to reveal them.
-- **Light or dark**, chosen from the nav and remembered per browser.
+- **Light or dark**, switched from the nav and remembered per browser. The
+  switch is for signed-in accounts only.
 - **A profile per user** at `/profile/<id>`, with a username, an avatar and a
   Markdown about page.
 - **Email and password accounts.** The address must be verified before the
@@ -29,7 +30,7 @@ Live at **[atunicorn.io](https://atunicorn.io)**.
 ## How it fits together
 
 ```
-browser (Next.js static export)
+browser (Next.js static export, TypeScript, Tailwind)
    |
    |-- Firebase Auth ............ accounts, email verification, ID tokens
    |-- Realtime Database ........ posts, users, username index (live subscriptions)
@@ -46,14 +47,32 @@ re-checks `users/<uid>/approved` in the database, and only then signs the
 Cloudinary request. The Cloudinary API secret never reaches the browser. See
 [docs/image-storage.md](docs/image-storage.md).
 
-The UI is React Native components rendered on the web through `react-native-web`,
-styled by **Actheme** - a shorthand DSL over `styled-components` where
-`'f:1 p:s3 bg:grey br:s5'` means flex 1, padding at scale step 3, grey
-background, radius at step 5. Colours carry alpha variants by suffix
-(`black300` is black at 0.6), and the palette has a light and a dark set, so
-`bg:white` is the page surface in either mode rather than a literal white. All
-of it lives in the `pack` workspace under `@packs/`, so the same components could be
-mounted by a native app; `pages/` holds nothing but re-exports.
+### The front end
+
+`src/` holds everything, reached through the `@/*` alias:
+
+| Path             | What lives there                                          |
+| ---------------- | --------------------------------------------------------- |
+| `src/lib`        | Firebase wiring, the store and its actions, routes, theme  |
+| `src/components` | The nav, post card, feed, dialogs and UI primitives        |
+| `src/screens`    | One component per page                                     |
+| `src/styles`     | Tailwind entry point and the colour tokens                 |
+| `pages`          | Route shells, nothing but re-exports                       |
+
+**State** is a small typed store read with `useSyncExternalStore`, written only
+by the actions in `src/lib/actions.ts`. Firebase subscriptions start once in
+`_app` and push straight into it.
+
+**Colour is CSS, never JavaScript.** `globals.css` defines one set of semantic
+names - `ground`, `surface`, `ink`, `line` - twice, and `.dark` on the html
+element swaps which set applies. A component asks for `bg-surface` or `text-ink`
+and never learns which mode is active. A small script in `_document` sets that
+class before the first paint, so a stored dark theme does not flash light.
+
+**The feed** renders a page of posts at a time and adds another when an
+`IntersectionObserver` sentinel scrolls into view. Everything is already in
+memory - the database hands over the whole `posts` tree in one subscription -
+so this is windowing rather than pagination.
 
 ## Running it
 
@@ -65,40 +84,37 @@ yarn dev
 Open [http://localhost:8080](http://localhost:8080). The dev server talks to the
 real Firebase project, so a local login is a real login.
 
-| Script                        | What it does                                                        |
-| ----------------------------- | ------------------------------------------------------------------- |
-| `yarn dev`                    | Next dev server on port 8080 (webpack, not Turbopack)                |
-| `yarn build`                  | Static export into `out/`                                            |
-| `yarn start`                  | Firebase Hosting emulator over `out/`, also on 8080                  |
-| `yarn static`                 | `build` then `start` - the closest thing to production, locally      |
-| `yarn deploy`                 | Build, then deploy hosting and database rules to Firebase            |
-| `yarn storage:worker:dev`     | Run the Cloudinary Worker locally with wrangler                      |
-| `yarn storage:worker:deploy`  | Deploy the Worker                                                    |
+| Script                       | What it does                                         |
+| ---------------------------- | ---------------------------------------------------- |
+| `yarn dev`                   | Next dev server on port 8080                          |
+| `yarn build`                 | Static export into `out/`                             |
+| `yarn start`                 | Firebase Hosting emulator over `out/`, also on 8080   |
+| `yarn static`                | `build` then `start` - production, locally            |
+| `yarn typecheck`             | `tsc --noEmit`                                        |
+| `yarn lint`                  | ESLint, with the Next and TypeScript configs          |
+| `yarn test`                  | Vitest                                                |
+| `yarn verify`                | typecheck, lint, test and build, in that order        |
+| `yarn deploy`                | Build, then deploy hosting to Firebase                |
+| `yarn storage:worker:dev`    | Run the Cloudinary Worker locally with wrangler       |
+| `yarn storage:worker:deploy` | Deploy the Worker                                     |
 
 Other emulators are configured on their usual ports: auth 9099, database 9000.
-
-## Tests
-
-```bash
-node --test tests/route-state.test.js
-```
-
-Route construction is the one piece with real tests, because the static export
-and the Hosting rewrites have to agree on trailing slashes.
 
 ## Routes
 
 `trailingSlash` is on and the export is static, so every route needs a matching
-HTML shell and a rewrite in [firebase.json](firebase.json).
+HTML shell and a rewrite in [firebase.json](firebase.json). That is also why the
+app stays on the Pages Router: post and profile ids are user content, and the
+App Router would have to enumerate them at build time.
 
-| Route                    | Screen                                        |
-| ------------------------ | --------------------------------------------- |
-| `/`                      | the feed (`?search=` filters it)              |
-| `/post/<id>/`            | a single post                                 |
-| `/profile/<id>/`         | a profile and its posts                       |
-| `/profile/<id>/about/`   | that profile's Markdown about page            |
-| `/about/`                | the site's own about page                     |
-| `/<anything>/`           | the feed - the shell the catch-all rewrite serves |
+| Route                  | Screen                                            |
+| ---------------------- | ------------------------------------------------- |
+| `/`                    | the feed (`?search=` filters it)                  |
+| `/post/<id>/`          | a single post                                     |
+| `/profile/<id>/`       | a profile and its posts                           |
+| `/profile/<id>/about/` | that profile's Markdown about page                |
+| `/about/`              | the site's own about page                         |
+| `/<anything>/`         | the feed - the shell the catch-all rewrite serves |
 
 ## Data
 
@@ -121,17 +137,23 @@ rather than in the client:
 
 ## Configuration
 
-`next.config.js` only forwards an explicit allowlist of environment variables
-into the client bundle - `version`, `name`, `description`, `host`,
-`assetPrefix`, `storageProvider`, `storageApiUrl`. Anything else stays server
-side. Defaults live in `.env` and `@packs/pack/store/configs.js`, and the
-Cloudinary Worker's own secrets are set through wrangler, not here.
+`next.config.ts` only forwards an explicit allowlist of environment variables
+into the client bundle - `version`, `name`, `description`, `assetPrefix`,
+`storageProvider`, `storageApiUrl`. Anything else stays server side. Defaults
+live in `.env` and `src/lib/config.ts`, and the Cloudinary Worker's own secrets
+are set through wrangler, not here.
 
 ## Deploying
 
-`yarn deploy` is the path in use: it builds and pushes hosting and database
-rules to the `unicorn-ee877` project. The Worker deploys separately with
-`yarn storage:worker:deploy`.
+`yarn deploy` builds and pushes hosting to the `unicorn-ee877` project. Database
+rules deploy separately, on purpose, so a front-end release cannot quietly
+revert a rule edited in the console:
+
+```bash
+npx firebase-tools deploy --only database --project unicorn-ee877
+```
+
+The Worker deploys with `yarn storage:worker:deploy`.
 
 There is no CI deploy: releases are pushed by hand from a machine that is
 logged in to Firebase.
