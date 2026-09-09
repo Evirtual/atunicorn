@@ -9,18 +9,9 @@ import Placeholder from '@/components/Placeholder'
 import PostCard from '@/components/PostCard'
 import UploadDialog from '@/components/UploadDialog'
 import useCondensedNav from '@/hooks/useCondensedNav'
+import { filterPosts } from '@/lib/posts'
 import { buildHomeRoute } from '@/lib/routes'
 import { useAppState } from '@/lib/store'
-import type { Post } from '@/lib/types'
-
-const matches = (post: Post, query: string) => {
-  const needle = query.trim().toLowerCase()
-  if (!needle) return true
-  return (
-    (post.username || '').toLowerCase().includes(needle) ||
-    (post.desc || '').toLowerCase().includes(needle)
-  )
-}
 
 export const FeedScreen = () => {
   const router = useRouter()
@@ -38,7 +29,7 @@ export const FeedScreen = () => {
     })
   }
 
-  const visible = (posts ?? []).filter(post => matches(post, routeSearch))
+  const visible = filterPosts(posts, routeSearch)
   const loaded = Array.isArray(posts)
 
   return (
