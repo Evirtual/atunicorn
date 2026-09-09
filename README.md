@@ -92,13 +92,35 @@ real Firebase project, so a local login is a real login.
 | `yarn static`                | `build` then `start` - production, locally            |
 | `yarn typecheck`             | `tsc --noEmit`                                        |
 | `yarn lint`                  | ESLint, with the Next and TypeScript configs          |
-| `yarn test`                  | Vitest                                                |
-| `yarn verify`                | typecheck, lint, test and build, in that order        |
+| `yarn test`                  | Vitest unit tests                                     |
+| `yarn test:e2e`              | Playwright, against the built export in `out/`         |
+| `yarn verify`                | typecheck, lint, unit tests, build, then Playwright   |
 | `yarn deploy`                | Build, then deploy hosting to Firebase                |
 | `yarn storage:worker:dev`    | Run the Cloudinary Worker locally with wrangler       |
 | `yarn storage:worker:deploy` | Deploy the Worker                                     |
 
 Other emulators are configured on their usual ports: auth 9099, database 9000.
+
+## Tests
+
+Vitest covers the parts that are pure enough to pin down: route building,
+the search and post helpers, the username, email and password rules that the
+database also enforces, the theme hook, and the scroll hook that decides when
+the nav condenses.
+
+Playwright covers what only exists in a built page, and each of its specs
+guards a bug that actually shipped:
+
+- the loading screen is in the served HTML, so a refresh does not flash an
+  empty feed first
+- the logo keeps its 4:3 ratio instead of being squashed into a square
+- scrolling back and forth across the condense threshold does not crash the
+  page, and the header does not change height when it condenses
+- a stored dark theme is on the html element before the first paint
+- signed-out visitors are not shown the theme switch
+
+The e2e run serves `out/` and talks to the live Firebase project, so the specs
+only read, and they skip rather than fail when the feed is empty.
 
 ## Routes
 

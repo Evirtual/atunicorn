@@ -20,6 +20,7 @@ import {
 } from './config'
 import { auth, db } from './firebase'
 import { isCloudinaryUrl } from './images'
+import { flattenPosts } from './posts'
 import { notify, getState, setState } from './store'
 import type { Post, PostDraft, Profile, User } from './types'
 
@@ -69,12 +70,7 @@ export const init = () => {
 
   const handlePosts = onValue(postsRef, snapshot => {
     const value = snapshot.val() as Record<string, Record<string, Post>> | null
-    const posts = value
-      ? Object.values(value)
-          .reduce<Post[]>((all, byUser) => all.concat(Object.values(byUser)), [])
-          .sort((a, b) => b.id - a.id)
-      : []
-    setState({ posts })
+    setState({ posts: flattenPosts(value) })
   })
 
   const handleUsers = onValue(usersRef, async snapshot => {

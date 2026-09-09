@@ -12,10 +12,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "yarn typecheck && yarn lint && yarn test && yarn build",
+    "verify": "yarn typecheck && yarn lint && yarn test && yarn build && yarn test:e2e",
     "deploy": "yarn build && npx --yes firebase-tools@15.26.0 deploy --only hosting --project unicorn-ee877",
     "storage:worker:dev": "wrangler dev --config workers/cloudinary-storage/wrangler.toml",
-    "storage:worker:deploy": "wrangler deploy --config workers/cloudinary-storage/wrangler.toml"
+    "storage:worker:deploy": "wrangler deploy --config workers/cloudinary-storage/wrangler.toml",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -27,6 +28,7 @@
     "react-image-file-resizer": "0.4.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.0",
