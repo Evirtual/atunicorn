@@ -114,32 +114,43 @@ export const Nav = ({
     </>
   )
 
+  /**
+   * One pill, with the icons inside it and a bare input between them. The input
+   * carries no border or background of its own - two nested boxes is what made
+   * the header jump by the extra 2px when the field opened.
+   */
   const searchField = (
-    <div className="flex w-full max-w-xs items-center gap-1 rounded-full border border-line bg-surface pl-3 pr-1">
-      <span className="text-ink-faint">
+    <div className="flex h-11 w-full max-w-xs items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-2.5 focus-within:border-go">
+      <span className="shrink-0 text-ink-faint">
         <Icon name="search" size={20} />
       </span>
-      <Input
+
+      <input
         aria-label="Search"
         autoFocus={searching}
-        className="h-11 border-0 bg-transparent px-1 focus:border-0"
+        className="h-full min-w-0 flex-1 bg-transparent text-center text-ink outline-none placeholder:text-ink-faint"
         id="search"
         onChange={event => onSearchChange?.(event.target.value)}
         placeholder={profileId ? `Search @${label}` : 'Search @unicorn'}
         value={search}
       />
-      {(searching || search) && (
-        <Button
-          aria-label={search ? 'Clear search' : 'Close search'}
-          icon="times-circle"
-          iconSize={22}
-          onClick={() => {
-            onSearchChange?.('')
-            setSearching(false)
-          }}
-          tone="faint"
-        />
-      )}
+
+      {/* Always occupies its slot, so the placeholder stays centred. */}
+      <span className="flex size-5 shrink-0 items-center justify-center">
+        {(searching || search) && (
+          <button
+            aria-label={search ? 'Clear search' : 'Close search'}
+            className="cursor-pointer text-ink-faint"
+            onClick={() => {
+              onSearchChange?.('')
+              setSearching(false)
+            }}
+            type="button"
+          >
+            <Icon name="times-circle" size={20} />
+          </button>
+        )}
+      </span>
     </div>
   )
 
@@ -203,7 +214,7 @@ export const Nav = ({
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 bg-ground px-4 pb-4 pt-3">
         {/* The search field takes the icons' place while it is open, exactly
               as it does in production. */}
-        <div className="flex min-h-11 items-center justify-center gap-3">
+        <div className="flex h-11 w-full items-center justify-center gap-3">
           {searchOpen ? searchField : icons}
         </div>
 
