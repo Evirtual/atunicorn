@@ -31,7 +31,7 @@ export const Placeholder = ({
   <div className="flex size-full flex-col items-center justify-center gap-3 p-5 text-center">
     {logo ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img alt="" className="size-40 rounded-full" src="/static/unilogo.gif" />
+      <img alt="" className="size-40 rounded-full object-cover" src="/static/unilogo.gif" />
     ) : (
       icon && (
         <span className="text-ink-faint">

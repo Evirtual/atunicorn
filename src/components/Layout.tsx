@@ -10,7 +10,7 @@ import { useAppState } from '@/lib/store'
 const Loader = () => (
   <div className="fixed inset-0 z-[999] flex items-center justify-center bg-white p-5">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img alt="Loading" className="size-48" src="/static/unilogo.gif" />
+    <img alt="Loading" className="w-48 max-w-[70vw]" height={300} src="/static/unilogo.gif" width={400} />
   </div>
 )
 

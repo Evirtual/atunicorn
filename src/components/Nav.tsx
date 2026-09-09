@@ -27,7 +27,11 @@ interface NavProps {
 const Avatar = ({ profile, size }: { profile?: Profile | null; size: number }) =>
   profile?.url ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img alt="" className="size-full object-cover" src={cloudinarySquareUrl(profile.url, size * 2)} />
+    <img
+      alt=""
+      className="size-full object-cover"
+      src={cloudinarySquareUrl(profile.url, size * 2)}
+    />
   ) : (
     <span className="flex size-full items-center justify-center text-ink-faint">
       <Icon name="user-circle" size={size} weight="fill" />
@@ -41,7 +45,7 @@ export const Nav = ({
   onUpload,
   onLogin,
   backHref,
-  condensed = false
+  condensed = false,
 }: NavProps) => {
   const router = useRouter()
   const { user, users } = useAppState()
@@ -144,13 +148,7 @@ export const Nav = ({
       Back
     </Link>
   ) : canUpload ? (
-    <Button
-      disabled={!user?.approved}
-      label="Upload"
-      onClick={onUpload}
-      tone="go"
-      variant="text"
-    />
+    <Button disabled={!user?.approved} label="Upload" onClick={onUpload} tone="go" variant="text" />
   ) : onLogin ? (
     <Button label="Login" onClick={onLogin} variant="text" />
   ) : (
@@ -158,9 +156,9 @@ export const Nav = ({
   )
 
   return (
-    <header className="sticky top-0 z-20 w-full">
-      {condensed ? (
-        <div className="border-b border-line bg-surface">
+    <header className="w-full">
+      {condensed && (
+        <div className="fixed inset-x-0 top-0 z-30 border-b border-line bg-surface">
           <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-2">
             <Link
               className="size-9 shrink-0 overflow-hidden rounded-full border border-line bg-surface"
@@ -177,11 +175,7 @@ export const Nav = ({
 
             <div className="ml-auto flex shrink-0 items-center gap-1">
               {canSearch && (
-                <Button
-                  aria-label="Open search"
-                  icon="search"
-                  onClick={() => setSearching(true)}
-                />
+                <Button aria-label="Open search" icon="search" onClick={() => setSearching(true)} />
               )}
               {themeButton}
               {canUpload && (
@@ -204,75 +198,71 @@ export const Nav = ({
             </div>
           </div>
         </div>
-      ) : (
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 bg-ground px-4 pb-4 pt-3">
-          {/* The search field takes the icons' place while it is open, exactly
-              as it does in production. */}
-          <div className="flex min-h-11 items-center justify-center gap-1">
-            {searchOpen ? searchField : icons}
-          </div>
-
-          <div className="flex w-full items-center justify-center gap-6">
-            <div className="flex w-24 justify-end">{leftAction}</div>
-
-            <Link
-              aria-label={profileId ? `@${label}` : '@unicorn'}
-              className="size-24 shrink-0 overflow-hidden rounded-full border-2 border-line bg-surface"
-              href={profileId ? buildProfileRoute(profileId) : '/'}
-            >
-              {profileId ? (
-                <Avatar profile={profile} size={96} />
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img alt="" className="size-full object-cover" src="/static/unilogo.gif" />
-              )}
-            </Link>
-
-            <div className="flex w-24 justify-start">
-              <Link className="font-medium text-ink" href={aboutHref}>
-                About
-              </Link>
-            </div>
-          </div>
-
-          {isOwnProfile && editingUsername ? (
-            <div className="flex items-center gap-2">
-              <Input
-                aria-label="Username"
-                className="h-10 w-48"
-                defaultValue={profile?.username ?? ''}
-                onChange={event => setUsername(event.target.value)}
-                placeholder={profile?.username || 'Set username'}
-              />
-              <Button
-                aria-label="Save username"
-                icon="save"
-                iconSize={24}
-                onClick={() => {
-                  void saveProfile({ username }).then(saved => {
-                    if (saved) setEditingUsername(false)
-                  })
-                }}
-                tone="go"
-              />
-              <Button
-                aria-label="Cancel username editing"
-                icon="times-circle"
-                iconSize={24}
-                onClick={() => setEditingUsername(false)}
-              />
-            </div>
-          ) : isOwnProfile ? (
-            <Button
-              label={`@${label}`}
-              onClick={() => setEditingUsername(true)}
-              variant="text"
-            />
-          ) : (
-            <p className="font-medium text-ink">@{label}</p>
-          )}
-        </div>
       )}
+
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 bg-ground px-4 pb-4 pt-3">
+        {/* The search field takes the icons' place while it is open, exactly
+              as it does in production. */}
+        <div className="flex min-h-11 items-center justify-center gap-1">
+          {searchOpen ? searchField : icons}
+        </div>
+
+        <div className="flex w-full items-center justify-center gap-6">
+          <div className="flex w-24 justify-end">{leftAction}</div>
+
+          <Link
+            aria-label={profileId ? `@${label}` : '@unicorn'}
+            className="size-24 shrink-0 overflow-hidden rounded-full border-2 border-line bg-surface"
+            href={profileId ? buildProfileRoute(profileId) : '/'}
+          >
+            {profileId ? (
+              <Avatar profile={profile} size={96} />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img alt="" className="size-full object-cover" src="/static/unilogo.gif" />
+            )}
+          </Link>
+
+          <div className="flex w-24 justify-start">
+            <Link className="font-medium text-ink" href={aboutHref}>
+              About
+            </Link>
+          </div>
+        </div>
+
+        {isOwnProfile && editingUsername ? (
+          <div className="flex items-center gap-2">
+            <Input
+              aria-label="Username"
+              className="h-10 w-48"
+              defaultValue={profile?.username ?? ''}
+              onChange={event => setUsername(event.target.value)}
+              placeholder={profile?.username || 'Set username'}
+            />
+            <Button
+              aria-label="Save username"
+              icon="save"
+              iconSize={24}
+              onClick={() => {
+                void saveProfile({ username }).then(saved => {
+                  if (saved) setEditingUsername(false)
+                })
+              }}
+              tone="go"
+            />
+            <Button
+              aria-label="Cancel username editing"
+              icon="times-circle"
+              iconSize={24}
+              onClick={() => setEditingUsername(false)}
+            />
+          </div>
+        ) : isOwnProfile ? (
+          <Button label={`@${label}`} onClick={() => setEditingUsername(true)} variant="text" />
+        ) : (
+          <p className="font-medium text-ink">@{label}</p>
+        )}
+      </div>
     </header>
   )
 }
