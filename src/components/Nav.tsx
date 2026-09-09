@@ -120,7 +120,7 @@ export const Nav = ({
    * the header jump by the extra 2px when the field opened.
    */
   const searchField = (
-    <div className="flex h-11 w-full max-w-xs items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-2.5 focus-within:border-go">
+    <div className="field-shell flex h-11 w-full max-w-xs items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-2.5 focus-within:border-go">
       <span className="shrink-0 text-ink-faint">
         <Icon name="search" size={20} />
       </span>
