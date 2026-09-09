@@ -130,6 +130,37 @@ test.describe('the nav', () => {
     expect(bordered).toBe(1)
   })
 
+  /**
+   * Clicking a text input matches :focus-visible, so the app's global focus ring
+   * used to be drawn tightly around the bare input inside the pill - a box
+   * inside a box. The pill's own colour change is the focus state instead.
+   */
+  test('clicking into search does not draw a ring around the input', async ({ page }) => {
+    await page.goto('/')
+    await waitForFeed(page)
+
+    await page.click('#search')
+    await page.keyboard.type('D')
+
+    const focus = await page.evaluate(() => {
+      const input = document.querySelector('#search') as HTMLInputElement
+      const pill = input.closest('.field-shell') as HTMLElement
+      return {
+        focused: document.activeElement === input,
+        focusVisible: input.matches(':focus-visible'),
+        inputOutline: getComputedStyle(input).outlineStyle,
+        pillBorder: getComputedStyle(pill).borderColor
+      }
+    })
+
+    expect(focus.focused).toBe(true)
+    // The state the rule has to survive: focus-visible is on, ring still off.
+    expect(focus.focusVisible).toBe(true)
+    expect(focus.inputOutline).toBe('none')
+    // ...and the pill shows the focus instead.
+    expect(focus.pillBorder).toBe('rgb(60, 179, 113)')
+  })
+
   test('shows the condensed bar at the top of the viewport once scrolled', async ({ page }) => {
     await page.goto('/')
     await waitForFeed(page)

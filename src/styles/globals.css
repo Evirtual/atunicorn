@@ -67,6 +67,16 @@ a {
   outline-offset: 2px;
 }
 
+/*
+ * A control drawn inside a wrapper - the search pill - has no ring of its own.
+ * Technically the input is what holds focus, so a ring around it is the honest
+ * thing to draw, but it reads as a box inside a box. The wrapper already
+ * changes colour while the field is focused, which is the visible state.
+ */
+.field-shell :focus-visible {
+  outline: none;
+}
+
 @keyframes ac-spin {
   from {
     transform: rotate(0deg);
