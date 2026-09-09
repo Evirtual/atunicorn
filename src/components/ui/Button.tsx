@@ -18,13 +18,14 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   iconWeight?: 'regular' | 'fill'
   spin?: boolean
   label?: string
-  tone?: 'ink' | 'go' | 'stop' | 'faint'
+  tone?: 'ink' | 'soft' | 'go' | 'stop' | 'faint'
   className?: string
   children?: ReactNode
 }
 
 const TONES = {
   ink: 'text-ink',
+  soft: 'text-ink-soft',
   go: 'text-go',
   stop: 'text-stop',
   faint: 'text-ink-faint'

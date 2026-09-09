@@ -89,10 +89,10 @@ export const LoginDialog = ({ onClose }: LoginDialogProps) => {
 
           {isLogin && (
             <Button
-              className="text-sm"
+              className="text-sm underline decoration-line underline-offset-4"
               label="Forgot password? Enter email and press here"
               onClick={() => void resetPassword(email)}
-              tone="faint"
+              tone="soft"
               variant="text"
             />
           )}
