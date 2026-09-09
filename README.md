@@ -177,5 +177,7 @@ npx firebase-tools deploy --only database --project unicorn-ee877
 
 The Worker deploys with `yarn storage:worker:deploy`.
 
-There is no CI deploy: releases are pushed by hand from a machine that is
-logged in to Firebase.
+GitHub Actions runs the checks on every push and pull request - typecheck,
+lint, unit tests, build, then Playwright against the export. It does not
+deploy: releases are pushed by hand from a machine that is logged in to
+Firebase.
