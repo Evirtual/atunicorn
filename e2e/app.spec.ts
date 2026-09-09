@@ -91,6 +91,45 @@ test.describe('the nav', () => {
     await expect(page.locator('body')).not.toContainText('Application error')
   })
 
+  /**
+   * The regression this exists for: the search field was a pill wrapping an
+   * input that carried its own border, so opening it made the row 2px taller
+   * and the whole header shifted.
+   */
+  test('the search field is the same height as the icon row it replaces', async ({ page }) => {
+    const rowHeight = () =>
+      page.evaluate(
+        () => document.querySelector('header > div > div')?.getBoundingClientRect().height ?? 0
+      )
+
+    // Signed out, the home page shows the search field...
+    await page.goto('/')
+    await waitForFeed(page)
+    const withField = await rowHeight()
+
+    // ...and the about page shows the icons instead.
+    await page.goto('/about/')
+    const withIcons = await rowHeight()
+
+    expect(withField).toBe(withIcons)
+    expect(withField).toBeGreaterThan(0)
+  })
+
+  test('the search field is one bordered pill, not a box inside a box', async ({ page }) => {
+    await page.goto('/')
+    await waitForFeed(page)
+
+    const bordered = await page.evaluate(() => {
+      const row = document.querySelector('header > div > div')
+      if (!row) return -1
+      return [...row.querySelectorAll('*')].filter(
+        node => parseFloat(getComputedStyle(node).borderTopWidth) > 0
+      ).length
+    })
+
+    expect(bordered).toBe(1)
+  })
+
   test('shows the condensed bar at the top of the viewport once scrolled', async ({ page }) => {
     await page.goto('/')
     await waitForFeed(page)
