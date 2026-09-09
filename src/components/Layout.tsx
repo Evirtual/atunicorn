@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 
-import useIsClient from '@/hooks/useIsClient'
 import { useAppState } from '@/lib/store'
 
 /**
@@ -28,13 +27,13 @@ const Notice = ({ children, tone }: { children: ReactNode; tone: 'error' | 'succ
 
 export const Layout = ({ children }: { children: ReactNode }) => {
   const { ready, user, error, success } = useAppState()
-  // The prerendered HTML has no store behind it, so the loader only counts
-  // once React is running in the browser.
-  const isClient = useIsClient()
 
   return (
     <>
-      {isClient && !ready && <Loader />}
+      {/* Rendered into the static HTML too, since the store is not ready at
+          build time either. That way the first paint is the loading screen
+          rather than an empty feed waiting on Firebase. */}
+      {!ready && <Loader />}
 
       {user && !user.approved && (
         <Notice tone="info">Account is pending for approval.</Notice>

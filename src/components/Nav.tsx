@@ -173,7 +173,7 @@ export const Nav = ({
             </Link>
             <span className="truncate font-medium text-ink">@{label}</span>
 
-            <div className="ml-auto flex shrink-0 items-center gap-1">
+            <div className="ml-auto flex shrink-0 items-center gap-3">
               {canSearch && (
                 <Button aria-label="Open search" icon="search" onClick={() => setSearching(true)} />
               )}
@@ -203,7 +203,7 @@ export const Nav = ({
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 bg-ground px-4 pb-4 pt-3">
         {/* The search field takes the icons' place while it is open, exactly
               as it does in production. */}
-        <div className="flex min-h-11 items-center justify-center gap-1">
+        <div className="flex min-h-11 items-center justify-center gap-3">
           {searchOpen ? searchField : icons}
         </div>
 
