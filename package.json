@@ -2,6 +2,7 @@
   "name": "atunicorn.io",
   "version": "0.0.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "description": "quick and simple way to share",
   "scripts": {
     "dev": "next dev --webpack -p 8080",

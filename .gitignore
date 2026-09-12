@@ -13,6 +13,7 @@
 
 # misc
 .DS_Store
+.env*
 package-lock.json
 firebase-debug.log
 firebase-export*.json

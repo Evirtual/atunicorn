@@ -163,11 +163,12 @@ rather than in the client:
 
 ## Configuration
 
-`next.config.ts` only forwards an explicit allowlist of environment variables
-into the client bundle - `version`, `name`, `description`, `assetPrefix`,
-`storageProvider`, `storageApiUrl`. Anything else stays server side. Defaults
-live in `.env` and `src/lib/config.ts`, and the Cloudinary Worker's own secrets
-are set through wrangler, not here.
+`next.config.ts` forwards only two environment variables into the client
+bundle, `storageProvider` and `storageApiUrl`, to point uploads at another
+storage back end. Both are optional: the defaults live in `src/lib/config.ts`.
+Anything else stays out of the bundle, and the Cloudinary Worker's own secrets
+are set through wrangler, not here. Keep local overrides in `.env.local`,
+which git ignores.
 
 ## Deploying
 
@@ -185,3 +186,9 @@ GitHub Actions runs the checks on every push and pull request - typecheck,
 lint, unit tests, build, then Playwright against the export. It does not
 deploy: releases are pushed by hand from a machine that is logged in to
 Firebase.
+
+## Licence
+
+[AGPL-3.0](LICENSE). Use it, read it, change it, share it; if you run a
+changed version as a service for others, publish your changes too.
+© 2021–2026 Edgaras Neverdauskas.
