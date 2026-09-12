@@ -1,4 +1,8 @@
+<p align="center"><img src="public/static/favicon-512x512.png" width="112" alt="The @unicorn unicorn"></p>
+
 # @unicorn (atunicorn.io)
+
+[![CI](https://github.com/Evirtual/atunicorn/actions/workflows/ci.yml/badge.svg)](https://github.com/Evirtual/atunicorn/actions/workflows/ci.yml)
 
 It's a place to express your uniqueness
 in ways that inspire us to feel more confident
