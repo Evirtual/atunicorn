@@ -7,7 +7,7 @@ export const config = {
   },
   firebase: {
     apiKey: 'AIzaSyDlYnz7SakCLC_xZsfyVWkRau-B9_LfdXo',
-    authDomain: 'atunicorn.io',
+    authDomain: 'unicorn.edgarasneverdauskas.com',
     projectId: 'unicorn-ee877',
     storageBucket: 'unicorn-ee877.appspot.com',
     appId: '1:741151279266:web:fdbbd6f71a54a7d712effb',
@@ -15,7 +15,7 @@ export const config = {
   }
 } as const
 
-export const SITE_URL = 'https://atunicorn.io'
+export const SITE_URL = 'https://unicorn.edgarasneverdauskas.com'
 
 /** Client-side upload limits, matching the ones the Worker enforces. */
 export const UPLOAD_LIMITS = {

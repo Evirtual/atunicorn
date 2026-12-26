@@ -19,7 +19,7 @@ FIREBASE_PROJECT_ID=unicorn-ee877
 CLOUDINARY_CLOUD_NAME=dicbppjam
 CLOUDINARY_API_KEY=<active Cloudinary API key>
 CLOUDINARY_API_SECRET=<active Cloudinary API secret>
-ALLOWED_ORIGIN=https://atunicorn.io
+ALLOWED_ORIGIN=https://unicorn.edgarasneverdauskas.com
 ```
 
 Set or update a secret with:

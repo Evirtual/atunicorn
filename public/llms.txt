@@ -4,5 +4,5 @@
 
 ## Main pages
 
-- [Home and public feed](https://atunicorn.io/)
-- [About @unicorn](https://atunicorn.io/about/)
+- [Home and public feed](https://unicorn.edgarasneverdauskas.com/)
+- [About @unicorn](https://unicorn.edgarasneverdauskas.com/about/)

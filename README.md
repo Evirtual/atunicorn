@@ -1,6 +1,6 @@
 <p align="center"><img src="public/static/favicon-512x512.png" width="112" alt="The @unicorn unicorn"></p>
 
-# @unicorn (atunicorn.io)
+# @unicorn (unicorn.edgarasneverdauskas.com)
 
 [![CI](https://github.com/Evirtual/atunicorn/actions/workflows/ci.yml/badge.svg)](https://github.com/Evirtual/atunicorn/actions/workflows/ci.yml)
 
@@ -11,7 +11,7 @@ in our everyday life
 A small image-sharing site. You sign up with an email, pick a username, write an
 about page in Markdown, and post pictures. Everyone's posts land in one feed.
 
-Live at **[atunicorn.io](https://atunicorn.io)**.
+Live at **[unicorn.edgarasneverdauskas.com](https://unicorn.edgarasneverdauskas.com)** (it was atunicorn.io until that domain lapsed in December 2026).
 
 ## What it does
 
